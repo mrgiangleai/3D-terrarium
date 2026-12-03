@@ -107,6 +107,17 @@
   .vhead{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line)}.vhead b{font-size:15px;flex:1}
   .vbody{padding:14px 16px;overflow:auto}.vsave{display:flex;gap:7px;margin-bottom:14px}.vsave input{flex:1;min-width:0;background:#142321;color:var(--txt);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font:inherit}
   .vlist{display:grid;gap:8px}.vitem{display:flex;align-items:center;gap:10px;padding:10px;border-radius:10px;background:rgba(255,255,255,.05)}.vitem>div:first-child{flex:1;min-width:0}.vitem b,.vitem small{display:block}.vitem small{color:var(--mut);font-size:11px;margin-top:3px}.vitem .b{white-space:nowrap}
+  #tplPicker{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:32;display:grid;place-items:center;backdrop-filter:blur(3px)}
+  #tplPicker[hidden]{display:none}.tpanel{width:min(780px,94vw)}
+  .tsub{margin:0 0 4px;color:var(--mut);font-size:12.5px}.twarn{margin:6px 0 0;font-size:12px;color:#e8c37a}
+  .tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:10px;margin-top:12px}
+  .tcard{display:flex;flex-direction:column;gap:6px;text-align:left;padding:8px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--txt);cursor:pointer;font:inherit}
+  .tcard:hover,.tcard:focus-visible{border-color:var(--acc);outline:0}
+  .tcard svg{width:100%;height:auto;display:block;border-radius:8px;background:#07100f}
+  .tcard b{font-size:13px}.tcard small{color:var(--mut);font-size:11.5px;line-height:1.4}
+  .tcard.resume{border-color:rgba(63,181,138,.5)}
+  .tcard.empty{border-style:dashed;background:transparent}
+  @media(max-width:460px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
   .gpanel{width:min(900px,95vw);max-height:88vh;display:flex;flex-direction:column;background:#0b1514;border:1px solid var(--line);border-radius:16px;overflow:hidden}
   .ghead{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)}
   .ghead b{font-size:15px;flex:1}.gbody{overflow:auto;padding:14px 16px}.gsummary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
@@ -190,6 +201,7 @@
 <div id="mgr" hidden><div class="mpanel"><div class="mhead"><b>Quản lý mô hình</b><div class="mtabs" id="mtabs"></div><button class="b" id="mgrClose" style="width:auto;padding:6px 12px">Đóng ✕</button></div><div id="mbody"></div><div id="mfoot"></div></div></div>
 <div id="gpuStats" hidden><div class="gpanel"><div class="ghead"><b>Thống kê tải hiển thị GPU</b><button class="b" id="gpuRefresh">Làm mới</button><button class="b" id="gpuClose">Đóng ✕</button></div><div class="gbody" id="gpuBody"></div></div></div>
 <div id="tankVault" hidden><div class="vpanel"><div class="vhead"><b>Bể đã lưu</b><button class="b" id="tankVaultClose">Đóng ✕</button></div><div class="vbody"><div class="vsave"><input id="tankName" maxlength="48" placeholder="Tên bể hiện tại"><button class="b pri" id="tankSave">Lưu bể hiện tại</button><button class="b" id="tankNew">＋ Bể mới</button></div><div id="tankList" class="vlist"></div><p class="muted" style="margin:12px 0 0">Các bể được lưu trên trình duyệt/thiết bị này. Mở Safari hoặc thiết bị khác sẽ có danh sách riêng.</p></div></div></div>
+<div id="tplPicker" hidden role="dialog" aria-modal="true" aria-labelledby="tplTitle"><div class="vpanel tpanel"><div class="vhead"><b id="tplTitle">Chọn bể để bắt đầu</b><button class="b" id="tplClose" type="button">Đóng ✕</button></div><div class="vbody"><p class="tsub">Bể bày sẵn — sau đó chú thêm, bớt, di chuyển tuỳ ý</p><p class="twarn" id="tplWarn" hidden>Bể đang mở sẽ được thay — lưu lại trước nếu muốn giữ</p><div id="tplGrid" class="tgrid"></div></div></div></div>
 <div id="boot">Đang dựng bể…</div>
 
 <script type="importmap">
@@ -970,8 +982,8 @@ function cardPlantGeo(kind,seed){
       bs=new V(ca*.3,0,sa*.3);
       leaf(bs,dir,side,U1(6,11),3,3,.45,.35,.85+.27*r(),(r()-.5)*.1,r()*TAU,1);}
   }
-  if(kind==='carpet'){
-    const R=7,want=Math.round(U1(1200,2000)*qf);Hb=1.9;ctr.set(0,-4,0);let cnt=0,guard=0;
+  if(kind==='carpet'||kind==='carpetL'){
+    const R=kind==='carpetL'?13:7,want=Math.round(kind==='carpetL'?U1(3400,4000)*qf:U1(1200,2000)*qf);Hb=1.9;ctr.set(0,-4,0);let cnt=0,guard=0;
     while(cnt<want&&guard++<want*6){
       const a=r()*TAU,d=Math.sqrt(r())*R,f=d/R;if(r()>1-.8*sstep(.6,1,f))continue;
       const x=Math.cos(a)*d,z=Math.sin(a)*d,dome=1-f*f,
@@ -1077,6 +1089,7 @@ const BUILTIN=[
   {id:'c_crypt',cat:'plant',name:'Ráy nâu',foot:6,mat:'leaf',geo:s=>cardPlantGeo('crypt',s)},
   {id:'c_alter',cat:'plant',name:'Ráy đỏ',foot:6,mat:'leaf',geo:s=>cardPlantGeo('alter',s)},
   {id:'c_carpet',cat:'plant',name:'Thảm lá tròn',foot:7,mat:'leaf',geo:s=>cardPlantGeo('carpet',s)},
+  {id:'c_carpetL',cat:'plant',name:'Thảm lá tròn (mảng lớn)',foot:13,mat:'leaf',geo:s=>cardPlantGeo('carpetL',s)},
   {id:'val',cat:'plant',name:'Cỏ cao',foot:5,mat:'plant',geo:s=>plantGeo('val',s)},
   {id:'carpet',cat:'plant',name:'Cỏ thảm',foot:7,mat:'plant',geo:s=>plantGeo('carpet',s)},
   {id:'sword',cat:'plant',name:'Cỏ lá kiếm',foot:5,mat:'plant',geo:s=>plantGeo('sword',s)},
@@ -1572,6 +1585,7 @@ addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT')return;const k=e.key.toLowerCase();
   if(k==='h')setUi(!uiOn);
   if(k==='f')dropFood();
+  if(k==='escape'&&!TPL.hidden){closeTplPicker();return;}
   if(k==='escape'&&!VAULT.hidden){closeTankVault();return;}
   if(k==='escape'&&!GPU.hidden){closeGpuStats();return;}
   if(k==='escape'&&!MGR.hidden){closeMgr();return;}
@@ -1698,7 +1712,7 @@ const finMat=(()=>{const m=new THREE.MeshStandardMaterial({vertexColors:true,tra
       .replace('#include <color_fragment>','#include <color_fragment>\n{float rr=.6+.4*abs(sin(vRay.x*1.7));diffuseColor.a*=.5*rr+.12;}')
       .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=diffuseColor.rgb*.2;');};
   return m;})();
-const FMAX=30,fishInst={},fishFin={},fishes=[],food=[],dummy=new THREE.Object3D(),X_AX=new V3(1,0,0);
+const FMAX=40,fishInst={},fishFin={},fishes=[],food=[],dummy=new THREE.Object3D(),X_AX=new V3(1,0,0);
 for(const [id,sp] of Object.entries(FISH)){
   if(sp.glb)continue;
   const G=fishGeometry(sp);
@@ -2004,7 +2018,7 @@ function renderBody(){
     h=`<div class="lab" style="margin-top:0">Kiểu dáng bể</div>
     <div class="grid">${Object.entries(TANK_PRESETS).map(([k,p])=>`<div class="card ${T.preset===k?'on':''}" data-tpreset="${k}"><div class="img" style="display:grid;place-items:center;color:#9fd8c4">${ic[k]}</div><span>${p.name}</span></div>`).join('')}</div>
     <div class="lab">Bể mẫu (bày sẵn như ảnh)</div>
-    <div class="segrow"><button class="b" data-tpl="terra1">Hộp rêu + lũa</button><button class="b" data-tpl="terra2">Kính cắt góc</button></div>
+    <div class="segrow"><button class="b" data-tplpick style="flex:1">Chọn bể mẫu…</button></div>
     <div class="lab">Kích thước (cm)</div>
     ${sl('Rộng','tank','w',30,160,1,T.w)}${sl('Cao','tank','h',20,100,1,T.h)}${sl('Sâu','tank','d',20,90,1,T.d)}${sl('Cắt góc','tank','cut',0,16,1,T.cut)}${sl('Vát đáy + nắp','tank','bevel',0,16,1,T.bevel||0)}
     <div class="lab">Đế đặt bể</div>${seg('base',[['none','Không'],['zebra','Gỗ vằn đậm'],['wood','Gỗ sáng'],['mahogany','Gỗ nâu đỏ'],['stone','Đá'],['plinth','Bệ đen']])}
@@ -2101,12 +2115,13 @@ $('#body').addEventListener('input',e=>{
 });
 let subT=0;
 $('#body').addEventListener('click',e=>{
-  const t=e.target.closest('[data-tset],[data-tpreset],[data-tinner],[data-tpl],[data-camreset],[data-tbrush],[data-tmode],[data-tclear],[data-brush],[data-bmode],[data-bpal],[data-clearmoss],[data-feed],[data-clearfish],[data-add],[data-lid],[data-col],[data-dellight],[data-sub],[data-item],[data-wcol],[data-back],[data-wall]');if(!t)return;
+  const t=e.target.closest('[data-tset],[data-tpreset],[data-tinner],[data-tpl],[data-tplpick],[data-camreset],[data-tbrush],[data-tmode],[data-tclear],[data-brush],[data-bmode],[data-bpal],[data-clearmoss],[data-feed],[data-clearfish],[data-add],[data-lid],[data-col],[data-dellight],[data-sub],[data-item],[data-wcol],[data-back],[data-wall]');if(!t)return;
   const d=t.dataset;
   if(d.tset){const [k,v]=d.tset.split(':');S.tank[k]=v;S.tank.preset='custom';if(k==='view'){camReset();resize();save();renderBody();}else{applyTank();renderBody();}}
   else if(d.tpreset){setTankPreset(d.tpreset);}
   else if(d.tinner){S.tank.inner=d.tinner;S.tank.preset='custom';applyTank();renderBody();}
   else if(d.tpl){loadTemplate(d.tpl);}
+  else if('tplpick' in d){openTplPicker({warn:true});}
   else if('camreset' in d){camReset();renderBody();}
   else if('tbrush' in d)setTerrainBrush(!tb.on);
   else if(d.tmode){tb.mode=d.tmode;renderBody();}
@@ -2191,10 +2206,7 @@ function loadTankSlot(id){
   if(!confirm(`Mở bể “${item.name}” và thay bể đang mở? Nếu cần giữ bể hiện tại, hãy lưu nó trước.`))return;
   activateTankState(item.data);closeTankVault();toast(`Đã mở bể “${item.name}”`,2200);
 }
-function createNewTank(){
-  if(!confirm('Tạo bể mới? Bể đang mở sẽ được thay thế. Nếu muốn giữ lại, hãy lưu bể trước.'))return;
-  activateTankState(structuredClone(DEF));$('#tankName').value='';renderTankVault();toast('Đã tạo bể mới',2000);
-}
+function createNewTank(){closeTankVault();openTplPicker({warn:true});}
 $('#tanksBtn').onclick=openTankVault;$('#tankVaultClose').onclick=closeTankVault;$('#tankSave').onclick=saveTankSlot;$('#tankNew').onclick=createNewTank;
 VAULT.addEventListener('mousedown',e=>{if(e.target===VAULT)closeTankVault();});
 VAULT.addEventListener('click',e=>{const b=e.target.closest('[data-tank-load],[data-tank-delete]');if(!b)return;
@@ -2559,40 +2571,139 @@ function buildInnerWalls(){
   }
 }
 
-// ---------------- bể mẫu (giống ảnh tham khảo) ----------------
+// ---------------- bể mẫu bày sẵn ----------------
+function distToPath(P,x,z){let d=1e9;for(let i=0;i<P.length-1;i++){const ax=P[i][0],az=P[i][1],dx=P[i+1][0]-ax,dz=P[i+1][1]-az,
+  t=clamp(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz||1),0,1);d=Math.min(d,Math.hypot(x-ax-dx*t,z-az-dz*t));}return d;}
+function smoothPath(P,n=6){const o=[],g=i=>P[clamp(i,0,P.length-1)];
+  for(let i=0;i<P.length-1;i++)for(let k=0;k<n;k++){const t=k/n,t2=t*t,t3=t2*t,a=g(i-1),b=g(i),c=g(i+1),d=g(i+2);
+    o.push([0,1].map(j=>.5*(2*b[j]+(-a[j]+c[j])*t+(2*a[j]-5*b[j]+4*c[j]-d[j])*t2+(-a[j]+3*b[j]-3*c[j]+d[j])*t3)));}
+  o.push(P[P.length-1]);return o;}
+// rải n điểm ngẫu nhiên trong hộp, cách mọi điểm đã đặt (placed) ít nhất gap
+function tplScatter(r,placed,x0,x1,z0,z1,n,gap,ok){const out=[];
+  for(let i=0;i<n;i++)for(let t=0;t<80;t++){const x=x0+r()*(x1-x0),z=z0+r()*(z1-z0);
+    if((!ok||ok(x,z))&&placed.every(p=>Math.hypot(p[0]-x,p[1]-z)>=gap)){placed.push([x,z]);out.push([x,z]);break;}}
+  return out;}
+const NATURE_PATH=smoothPath([[19,32],[17,20],[9,11],[11,1],[5,-9],[4,-21],[3,-31]],6);
+const TPL_ART={
+  nature:`<rect x="3" y="3" width="114" height="62" rx="4" fill="#0a1514" stroke="#2f6b5c" stroke-width="2"/><rect x="12" y="10" width="13" height="20" rx="3" fill="#c4562f"/><rect x="28" y="12" width="13" height="18" rx="3" fill="#8ee05a"/><rect x="74" y="10" width="13" height="20" rx="3" fill="#8e2f45"/><rect x="90" y="12" width="14" height="18" rx="3" fill="#3d8a4a"/><ellipse cx="22" cy="55" rx="17" ry="8" fill="#3d9b5c"/><ellipse cx="102" cy="56" rx="14" ry="7" fill="#3d9b5c"/><path d="M86 64C82 52 58 48 63 36C67 26 59 19 61 6" stroke="#e9dfc4" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M26 63C22 46 30 38 36 22M32 42C42 36 48 32 56 30" stroke="#7a5a3a" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="72" cy="52" rx="4" ry="2.6" fill="#8a8f93"/><ellipse cx="52" cy="58" rx="3" ry="2" fill="#9aa0a4"/>`,
+  dutch:`<rect x="3" y="3" width="114" height="62" rx="4" fill="#0a1514" stroke="#2f6b5c" stroke-width="2"/><rect x="8" y="8" width="24" height="18" rx="3" fill="#c4562f"/><rect x="34" y="8" width="26" height="18" rx="3" fill="#8ee05a"/><rect x="62" y="8" width="22" height="18" rx="3" fill="#8e2f45"/><rect x="86" y="8" width="26" height="18" rx="3" fill="#3d8a4a"/><rect x="8" y="28" width="20" height="16" rx="3" fill="#8e2f45"/><rect x="30" y="28" width="28" height="16" rx="3" fill="#3d8a4a"/><rect x="60" y="28" width="22" height="16" rx="3" fill="#c4562f"/><rect x="84" y="28" width="28" height="16" rx="3" fill="#a8b14a"/><rect x="8" y="46" width="30" height="14" rx="3" fill="#3d9b5c"/><rect x="40" y="46" width="22" height="14" rx="3" fill="#9a6a45"/><rect x="64" y="46" width="24" height="14" rx="3" fill="#3d9b5c"/><rect x="90" y="46" width="22" height="14" rx="3" fill="#b0506a"/>`,
+  iwagumi:`<rect x="3" y="3" width="114" height="62" rx="4" fill="#0a1514" stroke="#2f6b5c" stroke-width="2"/><rect x="6" y="40" width="108" height="22" rx="3" fill="#3d9b5c"/><ellipse cx="38" cy="40" rx="18" ry="15" fill="#8d9296"/><ellipse cx="64" cy="46" rx="11" ry="9" fill="#a39a8c"/><ellipse cx="82" cy="49" rx="7" ry="6" fill="#8d9296"/><ellipse cx="98" cy="52" rx="4" ry="3" fill="#a39a8c"/><rect x="10" y="14" width="3" height="26" rx="1.5" fill="#8ee05a"/><rect x="106" y="14" width="3" height="26" rx="1.5" fill="#8ee05a"/>`,
+  terra1:`<rect x="14" y="10" width="92" height="52" rx="4" fill="#0a1514" stroke="#7d8a90" stroke-width="2"/><rect x="12" y="6" width="96" height="6" rx="2" fill="#5b666b"/><rect x="16" y="50" width="88" height="10" fill="#4c8a4a"/><path d="M40 52C38 40 48 34 54 20M50 38C60 32 66 30 72 26" stroke="#7a5a3a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M80 52C80 42 86 36 92 34M80 52C84 44 92 44 96 46" stroke="#6bbf6a" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  terra2:`<path d="M44 6H76L92 20V54L80 62H40L28 54V20Z" fill="#0a1514" stroke="#7d8a90" stroke-width="2"/><path d="M32 50H88V56L80 60H40L32 56Z" fill="#4c8a4a"/><ellipse cx="50" cy="48" rx="9" ry="6" fill="#8d9296"/><ellipse cx="72" cy="52" rx="5" ry="3.4" fill="#a39a8c"/><path d="M60 50C60 38 66 32 72 26M60 50C54 42 48 40 44 40" stroke="#6bbf6a" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  empty:`<rect x="3" y="3" width="114" height="62" rx="4" fill="none" stroke="#5c8c80" stroke-width="2" stroke-dasharray="6 5"/>`};
 const TEMPLATES={
-  terra1:{name:'Hộp rêu + lũa',tank:'box',
+  nature:{name:'Thiên nhiên · Lũa và lối cát',desc:'Lũa lớn, lối cát uốn quanh, thảm xanh và mảng cây đỏ xanh',tank:'aquarium',seed:11,art:TPL_ART.nature,
+    substrate:{type:'white',slope:.55,hill:.2,hillX:-.4,rough:.25},water:{level:.92,back:'black',ambient:.4},
+    lights:[{type:'led',x:-28,z:-2,intensity:5.5},{type:'led',x:28,z:-2,intensity:5.5}],fish:{neon:30,rummy:12},
+    objects:r=>{
+      const P=NATURE_PATH,dp=(x,z)=>distToPath(P,x,z),O=[],placed=[],TR=[-22,-2],
+        hold=[[-22,-2,13],[-30,-16,7],[-17,-16,7],[-4,-16,6],[17,-9,5]],
+        add=(it,x,z,s,yaw)=>O.push([it,+x.toFixed(1),+z.toFixed(1),+s.toFixed(2),yaw===undefined?+(r()*TAU).toFixed(2):yaw]),
+        nm=i=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],dx=b[0]-a[0],dz=b[1]-a[1],l=Math.hypot(dx,dz)||1;return[-dz/l,dx/l];};
+      add('ph_trunk2',TR[0],TR[1],.85,.4);add('ph_trunk',-17,-16,.6,.35);add('ph_branch1',17,-9,.6,-.5);
+      const RK=[['ph_rock07',.4,.65],['ph_rock09',.8,1.2],['ph_boulder',.28,.42]];
+      [8,13,18,23,28,32].forEach((i,k)=>{const p=P[i],[nx,nz]=nm(i),side=k%2?1:-1,off=6.5+r()*1.5,x=p[0]+nx*side*off,z=p[1]+nz*side*off,
+        [it,a,b]=RK[k%3];if(Math.abs(z)>24||Math.abs(x)>54)return;add(it,x,z,a+r()*(b-a));hold.push([x,z,3]);});
+      add('ph_rock07',-14,6,.55);add('ph_rock09',-29,4,1);hold.push([-14,6,3],[-29,4,3]);
+      for(let gi=0;gi<7;gi++)for(let gj=0;gj<3;gj++){
+        const x=-54+gi*18+(r()-.5)*5,z=-20+gj*20+(r()-.5)*5,s=Math.min(1.25,(dp(x,z)-5)/13,(Math.hypot(x-TR[0],z-TR[1])-8)/13);
+        if(s<.5)continue;add('c_carpetL',x,z,s*(.92+.16*r()));}
+      for(let i=3;i<P.length-2;i+=5){const p=P[i];if(Math.abs(p[1])>24)continue;const[nx,nz]=nm(i);
+        for(const side of[-1,1]){const off=8.5+r()*2.5,x=p[0]+nx*side*off,z=p[1]+nz*side*off;
+          if(Math.abs(x)>54||Math.abs(z)>25||hold.some(h=>Math.hypot(h[0]-x,h[1]-z)<h[2]))continue;
+          const s=Math.min(.6+r()*.3,(dp(x,z)-4.3)/7);if(s<.45)continue;add('c_carpet',x,z,s);}}
+      const BK=[['c_rotala',1.3,1.6],['c_limno',1.1,1.35],['c_ludwigia',1.3,1.6],['c_hygro',1.2,1.5]],free=(x,z,m)=>dp(x,z)>m&&!hold.some(h=>Math.hypot(h[0]-x,h[1]-z)<h[2]+1);
+      for(let k=0;k<7;k++){const cx=-50+k*17,[it,a,b]=BK[k%4];if(dp(cx,-22)<9)continue;
+        for(const[x,z]of tplScatter(r,placed,cx-5,cx+5,-25.5,-19,3,4.2,(x,z)=>Math.abs(x)<55&&free(x,z,8)))add(it,x,z,a+r()*(b-a));}
+      const MD=[['c_crypt',.9,1.2],['c_alter',.9,1.2],['c_hygro',.9,1.1]];let mi=0;
+      for(const[x,z]of tplScatter(r,placed,-45,-6,-8,14,6,4.2,(x,z)=>{const d=Math.hypot(x-TR[0],z-TR[1]);return d>12&&d<19&&free(x,z,8);})){const[it,a,b]=MD[mi++%3];add(it,x,z,a+r()*(b-a));}
+      for(const[x,z]of tplScatter(r,placed,20,52,-10,12,4,4.5,(x,z)=>free(x,z,9))){const[it,a,b]=MD[mi++%2];add(it,x,z,a+r()*(b-a));}
+      return O;}},
+  dutch:{name:'Hà Lan cổ điển',desc:'Rất dày: từng mảng cây đủ màu xếp thành ba dải sâu',tank:'aquarium',seed:23,art:TPL_ART.dutch,
+    substrate:{type:'soil',slope:1.1,hill:0,hillX:0,rough:.2},water:{level:.92,back:'black',ambient:.4},
+    lights:[{type:'led',x:-28,z:-2,intensity:5.5},{type:'led',x:28,z:-2,intensity:5.5}],fish:{neon:40},
+    objects:r=>{
+      const O=[],placed=[],add=(it,x,z,s)=>O.push([it,+x.toFixed(1),+z.toFixed(1),+s.toFixed(2),+(r()*TAU).toFixed(2)]),
+        belts=[
+          {z0:15.5,z1:25,gap:4,n:3,kinds:['L','c_crypt','L','c_alter'],sc:[.8,1]},
+          {z0:-1,z1:13,gap:4.3,n:3,kinds:['c_ludwigia','c_alter','c_hygro','c_rotala'],sc:[1,1.3]},
+          {z0:-25.5,z1:-6,gap:4.5,n:3,kinds:['c_rotala','c_limno','c_hygro','c_ludwigia'],sc:[1.4,1.7],lim:[1.1,1.3]}];
+      for(const B of belts){let x=-58,prev='';
+        while(x<54){let x1=Math.min(58,x+14+r()*6);if(58-x1<9)x1=58;
+          const ks=B.kinds.filter(k=>k!==prev),k=ks[(r()*ks.length)|0];prev=k;
+          if(k==='L'){const w=x1-x;add('c_carpetL',(x+x1)/2,(B.z0+B.z1)/2+1,w/26*1.15);}
+          else{const[a,b]=(k==='c_limno'&&B.lim)||B.sc;
+            for(const[px,pz]of tplScatter(r,placed,x+2.5,x1-2.5,B.z0,B.z1,B.n,B.gap,(px)=>Math.abs(px)<56))add(k,px,pz,a+r()*(b-a));}
+          x=x1;}}
+      return O;}},
+  iwagumi:{name:'Iwagumi · Đá và thảm',desc:'Ba đá chính nghiêng cùng hướng, nền phủ thảm lá tròn',tank:'aquarium',seed:37,art:TPL_ART.iwagumi,
+    substrate:{type:'soil',slope:.8,hill:.35,hillX:-.3,rough:.3},water:{level:.92,back:'black',ambient:.4},
+    lights:[{type:'led',x:-28,z:-2,intensity:5.5},{type:'led',x:28,z:-2,intensity:5.5}],fish:{rummy:30},
+    objects:r=>{
+      const O=[],TW0=120,add=(it,x,z,s,yaw)=>O.push([it,+x.toFixed(1),+z.toFixed(1),+s.toFixed(2),yaw===undefined?+(r()*TAU).toFixed(2):yaw]),
+        rocks=[['ph_boulder',-TW0*.17,-4,1.55,.3,15],['ph_boulder_n',-4,2,.95,.45,9],['ph_bould5',10,6,.55,.6,7],
+          ['ph_rock07',-31,5,.55,.1,3],['ph_rock09',-9,10,1.1,.7,3],['ph_rock07',3,-5,.4,.5,2.5],['ph_rock09',17,9,.9,0,2.5]];
+      for(const[it,x,z,s,yaw]of rocks)add(it,x,z,s,yaw);
+      for(let gi=0;gi<7;gi++)for(let gj=0;gj<4;gj++){
+        const x=-54+gi*18+(r()-.5)*4,z=-22+gj*14+(r()-.5)*4;let s=1.1;
+        for(const[,rx,rz,,,rr]of rocks)s=Math.min(s,(Math.hypot(x-rx,z-rz)-rr-3)/13);
+        if(s<.5)continue;add('c_carpetL',x,z,s*(.92+.16*r()));}
+      add('c_limno',-55,-23,1.05);add('c_limno',55,-23,1.05);add('c_limno',-48,-25,1);
+      return O;}},
+  terra1:{name:'Terrarium · Hộp rêu + lũa',desc:'Hộp kính có nắp, nền rêu, lũa và dương xỉ',art:TPL_ART.terra1,tank:'box',
     substrate:{type:'moss',slope:.32,hill:.4,hillX:.2,rough:.5},water:{level:.03,room:.26,back:'concrete',ambient:1.0},
     lights:[{type:'goose',x:-6,z:-2,h:15,intensity:7.2,angle:58,color:'#fff4dc'}],
     objects:[['ph_trunk2',6,-3,.78,-.55],['ph_fern2',-2,-8,1.5,0],['ph_fern1',-24,-4,1.5,.4],['ph_fern3',26,-9,1.4,2],['ph_cala1',-14,7,1.3,1],['ph_mossA3',-8,10,.8,.3],['ph_fern4',19,9,1.1,0],['ph_cala3',9,12,1.0,1],['ph_fern4',-26,10,1.2,2],['ph_moss',0,13,1.6,0],['ph_peri2',14,-12,1.2,1]]},
-  terra2:{name:'Kính cắt góc',tank:'gem',
+  terra2:{name:'Terrarium · Kính cắt góc',desc:'Bể kính cắt góc, đá, ráy và cỏ',art:TPL_ART.terra2,tank:'gem',
     substrate:{type:'moss',slope:.5,hill:.85,hillX:.25,rough:.6},water:{level:.03,room:.2,back:'concrete',ambient:.95},
     lights:[{type:'goose',x:0,z:2,h:16,intensity:13,angle:33,color:'#fff4dc'},{type:'accent',x:15,z:-11,h:40,intensity:1.5,color:'#4a7bff'}],
-    objects:[['ph_bould5',-11,4,1.1,.4],['ph_bould6',8,10,.9,1.2],['ph_peri1',3,0,1.9,0],['ph_cala2',-12,-6,1.3,.8],['ph_fern2',11,6,1.5,2.2],['ph_anth1',-3,9,1.3,1],['ph_grs2',-14,11,1.4,0],['ph_grs3',2,13,1.4,1],['ph_face2',-4,-12,.7,.2]]}
+    objects:[['ph_bould5',-11,4,1.1,.4],['ph_bould6',8,10,.9,1.2],['ph_peri1',3,0,1.9,0],['ph_cala2',-12,-6,1.3,.8],['ph_fern2',11,6,1.5,2.2],['ph_anth1',-3,9,1.3,1],['ph_grs2',-14,11,1.4,0],['ph_grs3',2,13,1.4,1],['ph_face2',-4,-12,.7,.2]]},
+  empty:{name:'Bể trống',desc:'Bể cá trống, không nền, không đèn, không vật',art:TPL_ART.empty,tank:'aquarium',
+    substrate:{type:'none'},water:{level:.9},lights:[],objects:[]}
 };
-function applyTemplateData(T){
-  S.tank={preset:T.tank,...TANK_PRESETS[T.tank]};
-  S.substrate={...DEF.substrate,...T.substrate,hm:null};
-  S.water={...DEF.water,...T.water};
-  S.lights=T.lights.map(l=>({id:S.uid++,caustics:true,rays:l.type!=='accent',angle:LTYPE[l.type].angle,...l}));
-  const q=new THREE.Quaternion();
-  S.objects=[];for(const [item,x,z,sc,yaw] of T.objects){if(!LIBI[item])continue;
-    q.setFromAxisAngle(AX.y,yaw);S.objects.push({uid:S.uid++,item,seed:(Math.random()*1e9)|0,x,z,y:(subH(x,z,S.substrate)||0)+2,q:[q.x,q.y,q.z,q.w],scale:sc,_awake:true});}
+const TPL_ORDER=['nature','dutch','iwagumi','terra1','terra2','empty'];
+// dựng object state (cùng dạng với bể đã lưu) từ một mẫu; toạ độ luôn nằm trong bể
+function templateState(T){
+  const keep=S.tank,tank={preset:T.tank,...TANK_PRESETS[T.tank],...(T.tankDims||{})};
+  S.tank=tank;applyTankDims();
+  const r=rng(T.seed||7),rs=rng((T.seed||7)+101),list=typeof T.objects==='function'?T.objects(r):(T.objects||[]);
+  const sub={...DEF.substrate,...T.substrate,hm:null},q=new THREE.Quaternion();let uid=1;
+  const lights=(T.lights||[]).map(l=>{const p=LTYPE[l.type];return{id:uid++,caustics:true,rays:l.type!=='accent',angle:p.angle,color:p.color,intensity:p.intensity,h:p.h??10,...l};});
+  const objects=[];
+  for(const[item,x0,z0,sc,yaw]of list){const it=LIBI[item];if(!it)continue;
+    const pt=clampTankXZ({x:x0,z:z0},Math.min(12,(it.foot||6)*sc*.3));q.setFromAxisAngle(AX.y,yaw);
+    objects.push({uid:uid++,item,seed:(rs()*1e9)|0,x:pt.x,z:pt.z,y:(subH(pt.x,pt.z,sub)||0)+2,q:[q.x,q.y,q.z,q.w],scale:sc,_awake:true});}
+  S.tank=keep;applyTankDims();
+  return{tank,substrate:sub,water:{...DEF.water,...T.water},lights,objects,fish:{...(T.fish||{})},critters:{},quality:S.quality,uid};
 }
-function loadTemplate(id){
+function applyTemplateData(T){Object.assign(S,templateState(T));applyTankDims();}
+function loadTemplate(id,{ask=true}={}){
   const T=TEMPLATES[id];if(!T)return;
-  if(!confirm(`Thay toàn bộ bể hiện tại bằng bể mẫu "${T.name}"?`))return;
-  cancelPlacing();selectObj(null);if(brush.on)setBrush(false);if(tb.on)setTerrainBrush(false);
-  for(const L of [...S.lights]){const o=LO.get(L.id);if(o){for(const m of [o.spot,o.target,o.cone,o.handle,o.arm])if(m)scene.remove(m);if(o.arm)disposeGroup(o.arm);LO.delete(L.id);}}
-  for(const o of [...S.objects]){const r=rootOf(o.uid);if(r){scene.remove(r);objRoots.splice(objRoots.indexOf(r),1);}removeBody(o.uid);}
-  S.fish={};S.critters={};syncFish();syncCritters();
-  applyTemplateData(T);lastSub={...S.substrate};
-  applyTankDims();
-  for(const L of S.lights)buildLight(L);
-  applyTank();
-  for(const o of S.objects){applyTankDims();spawnObject(o);}
-  selLight=S.lights[0]?.id??null;refreshAll();save();
+  if(ask&&!confirm(`Thay toàn bộ bể hiện tại bằng bể mẫu "${T.name}"?`))return;
+  activateTankState(templateState(T));
+  selLight=S.lights[0]?.id??null;refreshAll();
 }
+// ---------------- màn chọn bể mẫu ----------------
+const TPL=$('#tplPicker');let tplFirst=false;
+function renderTplPicker(resume){
+  const cont=resume?`<button type="button" class="tcard resume" data-tplid="__resume"><svg viewBox="0 0 120 68" aria-hidden="true"><rect x="10" y="12" width="100" height="44" rx="2" fill="none" stroke="#3fb58a" stroke-width="2"/><path d="M54 26l14 8-14 8z" fill="#3fb58a"/></svg><b>Tiếp tục bể đang làm</b><small>Mở lại bể lần trước, giữ nguyên mọi thứ</small></button>`:'';
+  $('#tplGrid').innerHTML=cont+TPL_ORDER.map(id=>{const T=TEMPLATES[id];
+    return `<button type="button" class="tcard ${id==='empty'?'empty':''}" data-tplid="${id}"><svg viewBox="0 0 120 68" aria-hidden="true">${T.art||''}</svg><b>${esc(T.name)}</b><small>${esc(T.desc||'')}</small></button>`;}).join('');
+}
+function openTplPicker({first=false,warn=false,resume=false}={}){
+  tplFirst=first;renderTplPicker(resume);$('#tplWarn').hidden=!warn;$('#tplClose').hidden=first;TPL.hidden=false;
+  const c=TPL.querySelector('.tcard');if(c)c.focus({preventScroll:true});
+}
+function closeTplPicker(){if(tplFirst)return;TPL.hidden=true;}
+TPL.addEventListener('click',e=>{
+  if(e.target===TPL){closeTplPicker();return;}
+  if(e.target.closest('#tplClose')){closeTplPicker();return;}
+  const b=e.target.closest('[data-tplid]');if(!b)return;
+  if(b.dataset.tplid==='__resume'){TPL.hidden=true;return;}
+  const id=b.dataset.tplid,T=TEMPLATES[id];if(!T)return;
+  loadTemplate(id,{ask:false});tplFirst=false;TPL.hidden=true;
+  const n=$('#tankName');if(n)n.value='';toast(`Đã bày bể "${T.name}"`,2000);
+});
 // ---------------- rêu 3D phủ trên mặt nền (khi chọn nền rêu) ----------------
 let floorMoss=null;
 function buildFloorMoss(){
@@ -2707,13 +2818,15 @@ function frame(now){
   if(location.protocol==='file:'){$('#boot').innerHTML='<div style="text-align:center;line-height:1.7;max-width:420px">Mở bể bằng file <b>“Mở Bể Cá.command”</b><br>trong thư mục Aquarium trên Desktop<br><span style="opacity:.6">(trình duyệt không cho trang mở trực tiếp đọc mô hình 3D)</span></div>';return;}
   if(!resize()){setTimeout(boot,100);return;}
   await initCatalog();
-  if(FIRSTRUN&&S.objects.length===0&&S.lights.length===0){S.uid=Math.max(S.uid,1);applyTemplateData(TEMPLATES.terra1);applyTankDims();lastSub={...S.substrate};}
+  if(FIRSTRUN&&S.objects.length===0&&S.lights.length===0){S.uid=Math.max(S.uid,1);applyTemplateData(TEMPLATES.nature);applyTankDims();lastSub={...S.substrate};}
   buildTankShell();camTargets();
   camera.position.copy(camBase);look.copy(lookT);camera.lookAt(look);
   buildSubstrate();for(const L of S.lights)buildLight(L);for(const o of S.objects)spawnObject(o);
   syncFish();syncCritters();
   initPhysics().catch(e=>{console.error(e);toast('Không bật được vật lý',4000);});
   applyQuality();refreshAll();
+  if(FIRSTRUN)openTplPicker({first:true});
+  else openTplPicker({resume:S.objects.length>0||S.lights.length>0,warn:true});   // mỗi lần mở: chọn bể mẫu hoặc tiếp tục bể cũ
   const b=$('#boot');b.style.opacity=0;setTimeout(()=>b.remove(),600);
   requestAnimationFrame(frame);
   window.__aq={loadTemplate,TEMPLATES,camState,camReset,applyTank,setTankPreset,clampTankXZ,mgr,openMgr,CAT:()=>CAT,rebuildLib,LIB:()=>LIB,FISH,tb,setTerrainBrush,terrainStamp,terrainEnd,subH,camBase,look,critters,setCritterCount,mirrors:()=>mirrors,setBrush,brush,brushHit,mossStamp,ray,WL,makeMirror,fishes,food,dropFood,setFishCount,camera,bodies,get world(){return world;},objRec,S,scene,addLight,startPlacing,commitPlacing,spawnObject,refreshAll,buildSubstrate,frame,renderer,objAction,selectObj,setUi};
