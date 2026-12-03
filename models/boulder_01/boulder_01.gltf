@@ -1,38 +1,201 @@
 {
   "asset": {
-    "generator": "Khronos glTF Blender I/O v4.0.44",
+    "generator": "glTF-Transform v4.5.1",
     "version": "2.0"
   },
-  "scene": 0,
-  "scenes": [
+  "accessors": [
     {
-      "name": "Scene",
-      "nodes": [
-        0
-      ]
+      "type": "SCALAR",
+      "componentType": 5125,
+      "count": 198366,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 67042,
+      "max": [
+        22774,
+        17970,
+        32767
+      ],
+      "min": [
+        -22774,
+        -17970,
+        -32767
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 67042,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 67042,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
     }
   ],
-  "nodes": [
+  "bufferViews": [
     {
-      "mesh": 0,
-      "name": "boulder_01"
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 793464,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 115860,
+          "mode": "TRIANGLES",
+          "byteStride": 4,
+          "count": 198366
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 793464,
+      "byteLength": 536336,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 115860,
+          "byteLength": 301158,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 67042
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 1329800,
+      "byteLength": 536336,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 417020,
+          "byteLength": 406908,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 67042
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 1866136,
+      "byteLength": 268168,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 823928,
+          "byteLength": 194921,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 67042
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 0
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 2
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "boulder_01_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/boulder_01_nor_gl_1k.webp"
+    },
+    {
+      "name": "boulder_01_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/boulder_01_diff_1k.webp"
+    },
+    {
+      "name": "boulder_01_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/boulder_01_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "boulder_01.bin",
+      "byteLength": 1018852
+    },
+    {
+      "byteLength": 2134304,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
     }
   ],
   "materials": [
     {
-      "doubleSided": true,
       "name": "boulder_01",
-      "normalTexture": {
-        "index": 0
-      },
+      "doubleSided": true,
       "pbrMetallicRoughness": {
-        "baseColorTexture": {
-          "index": 1
-        },
         "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 0
+        },
         "metallicRoughnessTexture": {
           "index": 2
         }
+      },
+      "normalTexture": {
+        "index": 1
       }
     }
   ],
@@ -42,119 +205,50 @@
       "primitives": [
         {
           "attributes": {
-            "POSITION": 0,
-            "NORMAL": 1,
-            "TEXCOORD_0": 2
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TEXCOORD_0": 3
           },
-          "indices": 3,
-          "material": 0
+          "mode": 4,
+          "material": 0,
+          "indices": 0
         }
       ]
     }
   ],
-  "textures": [
+  "nodes": [
     {
-      "sampler": 0,
-      "source": 0
-    },
-    {
-      "sampler": 0,
-      "source": 1
-    },
-    {
-      "sampler": 0,
-      "source": 2
-    }
-  ],
-  "images": [
-    {
-      "mimeType": "image/jpeg",
-      "name": "boulder_01_nor_gl",
-      "uri": "textures/boulder_01_nor_gl_1k.jpg"
-    },
-    {
-      "mimeType": "image/jpeg",
-      "name": "boulder_01_diff",
-      "uri": "textures/boulder_01_diff_1k.jpg"
-    },
-    {
-      "mimeType": "image/jpeg",
-      "name": "boulder_01_rough",
-      "uri": "textures/boulder_01_arm_1k.jpg"
-    }
-  ],
-  "accessors": [
-    {
-      "bufferView": 0,
-      "componentType": 5126,
-      "count": 67042,
-      "max": [
-        0.5239759087562561,
-        0.9301872253417969,
-        0.8818937540054321
+      "name": "boulder_01",
+      "translation": [
+        -0.11209189891815186,
+        0.4282721281051636,
+        -0.0332733690738678
       ],
-      "min": [
-        -0.7481597065925598,
-        -0.07364296913146973,
-        -0.9484404921531677
+      "scale": [
+        0.9151671230792999,
+        0.9151671230792999,
+        0.9151671230792999
       ],
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 1,
-      "componentType": 5126,
-      "count": 67042,
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 2,
-      "componentType": 5126,
-      "count": 67042,
-      "type": "VEC2"
-    },
-    {
-      "bufferView": 3,
-      "componentType": 5125,
-      "count": 198366,
-      "type": "SCALAR"
+      "mesh": 0
     }
   ],
-  "bufferViews": [
+  "scenes": [
     {
-      "buffer": 0,
-      "byteLength": 804504,
-      "byteOffset": 0,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
-      "byteLength": 804504,
-      "byteOffset": 804504,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
-      "byteLength": 536336,
-      "byteOffset": 1609008,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
-      "byteLength": 793464,
-      "byteOffset": 2145344,
-      "target": 34963
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
     }
   ],
-  "samplers": [
-    {
-      "magFilter": 9729,
-      "minFilter": 9987
-    }
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
   ],
-  "buffers": [
-    {
-      "byteLength": 2938808,
-      "uri": "boulder_01.bin"
-    }
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
   ]
 }

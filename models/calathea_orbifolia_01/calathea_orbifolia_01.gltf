@@ -1,205 +1,19 @@
 {
   "asset": {
-    "generator": "Khronos glTF Blender I/O v4.1.63",
+    "generator": "glTF-Transform v4.5.1",
     "version": "2.0"
   },
-  "extensionsUsed": [
-    "KHR_materials_specular",
-    "KHR_materials_ior"
-  ],
-  "scene": 0,
-  "scenes": [
-    {
-      "name": "Scene",
-      "nodes": [
-        0,
-        1,
-        2,
-        3,
-        4
-      ]
-    }
-  ],
-  "nodes": [
-    {
-      "mesh": 0,
-      "name": "calathea_orbifolia_01_a",
-      "translation": [
-        -1,
-        0,
-        0
-      ]
-    },
-    {
-      "mesh": 1,
-      "name": "calathea_orbifolia_01_b"
-    },
-    {
-      "mesh": 2,
-      "name": "calathea_orbifolia_01_c",
-      "translation": [
-        1,
-        0,
-        0
-      ]
-    },
-    {
-      "mesh": 3,
-      "name": "calathea_orbifolia_01_d",
-      "translation": [
-        -0.5,
-        0,
-        0.800000011920929
-      ]
-    },
-    {
-      "mesh": 4,
-      "name": "calathea_orbifolia_01_e",
-      "translation": [
-        0.5,
-        0,
-        0.800000011920929
-      ]
-    }
-  ],
-  "materials": [
-    {
-      "alphaCutoff": 0.5,
-      "alphaMode": "MASK",
-      "doubleSided": true,
-      "extensions": {
-        "KHR_materials_specular": {
-          "specularColorFactor": [
-            1.1200000047683716,
-            1.1200000047683716,
-            1.1200000047683716
-          ]
-        },
-        "KHR_materials_ior": {
-          "ior": 1.4500000476837158
-        }
-      },
-      "name": "calathea_orbifolia_01",
-      "normalTexture": {
-        "index": 0
-      },
-      "pbrMetallicRoughness": {
-        "baseColorTexture": {
-          "index": 1
-        },
-        "metallicFactor": 0,
-        "metallicRoughnessTexture": {
-          "index": 2
-        }
-      }
-    }
-  ],
-  "meshes": [
-    {
-      "name": "Plane.014",
-      "primitives": [
-        {
-          "attributes": {
-            "POSITION": 0,
-            "NORMAL": 1,
-            "TEXCOORD_0": 2
-          },
-          "indices": 3,
-          "material": 0
-        }
-      ]
-    },
-    {
-      "name": "Plane.003",
-      "primitives": [
-        {
-          "attributes": {
-            "POSITION": 4,
-            "NORMAL": 5,
-            "TEXCOORD_0": 6
-          },
-          "indices": 7,
-          "material": 0
-        }
-      ]
-    },
-    {
-      "name": "Cylinder.012",
-      "primitives": [
-        {
-          "attributes": {
-            "POSITION": 8,
-            "NORMAL": 9,
-            "TEXCOORD_0": 10
-          },
-          "indices": 11,
-          "material": 0
-        }
-      ]
-    },
-    {
-      "name": "Plane.019",
-      "primitives": [
-        {
-          "attributes": {
-            "POSITION": 12,
-            "NORMAL": 13,
-            "TEXCOORD_0": 14
-          },
-          "indices": 15,
-          "material": 0
-        }
-      ]
-    },
-    {
-      "name": "Cylinder.015",
-      "primitives": [
-        {
-          "attributes": {
-            "POSITION": 16,
-            "NORMAL": 17,
-            "TEXCOORD_0": 18
-          },
-          "indices": 19,
-          "material": 0
-        }
-      ]
-    }
-  ],
-  "textures": [
-    {
-      "sampler": 0,
-      "source": 0
-    },
-    {
-      "sampler": 0,
-      "source": 1
-    },
-    {
-      "sampler": 0,
-      "source": 2
-    }
-  ],
-  "images": [
-    {
-      "mimeType": "image/jpeg",
-      "name": "calathea_orbifolia_01_nor_gl",
-      "uri": "textures/calathea_orbifolia_01_nor_gl_1k.jpg"
-    },
-    {
-      "mimeType": "image/jpeg",
-      "name": "calathea_orbifolia_01_diff",
-      "uri": "textures/calathea_orbifolia_01_diff_1k.jpg"
-    },
-    {
-      "mimeType": "image/jpeg",
-      "name": "calathea_orbifolia_01_rough",
-      "uri": "textures/calathea_orbifolia_01_arm_1k.jpg"
-    }
-  ],
   "accessors": [
     {
-      "bufferView": 0,
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 17712,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
       "componentType": 5126,
       "count": 3388,
       "max": [
@@ -212,28 +26,20 @@
         -0.008426041342318058,
         -0.315498024225235
       ],
-      "type": "VEC3"
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 1
     },
     {
-      "bufferView": 1,
-      "componentType": 5126,
-      "count": 3388,
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 2,
-      "componentType": 5126,
-      "count": 3388,
-      "type": "VEC2"
-    },
-    {
-      "bufferView": 3,
+      "type": "SCALAR",
       "componentType": 5123,
-      "count": 17712,
-      "type": "SCALAR"
+      "count": 10338,
+      "normalized": false,
+      "byteOffset": 35424,
+      "bufferView": 0
     },
     {
-      "bufferView": 4,
+      "type": "VEC3",
       "componentType": 5126,
       "count": 1990,
       "max": [
@@ -246,28 +52,20 @@
         -0.006017263047397137,
         -0.1974693387746811
       ],
-      "type": "VEC3"
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 2
     },
     {
-      "bufferView": 5,
-      "componentType": 5126,
-      "count": 1990,
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 6,
-      "componentType": 5126,
-      "count": 1990,
-      "type": "VEC2"
-    },
-    {
-      "bufferView": 7,
+      "type": "SCALAR",
       "componentType": 5123,
-      "count": 10338,
-      "type": "SCALAR"
+      "count": 10626,
+      "normalized": false,
+      "byteOffset": 56100,
+      "bufferView": 0
     },
     {
-      "bufferView": 8,
+      "type": "VEC3",
       "componentType": 5126,
       "count": 2042,
       "max": [
@@ -280,28 +78,20 @@
         -0.004648428410291672,
         -0.22870343923568726
       ],
-      "type": "VEC3"
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 3
     },
     {
-      "bufferView": 9,
-      "componentType": 5126,
-      "count": 2042,
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 10,
-      "componentType": 5126,
-      "count": 2042,
-      "type": "VEC2"
-    },
-    {
-      "bufferView": 11,
+      "type": "SCALAR",
       "componentType": 5123,
-      "count": 10626,
-      "type": "SCALAR"
+      "count": 5406,
+      "normalized": false,
+      "byteOffset": 77352,
+      "bufferView": 0
     },
     {
-      "bufferView": 12,
+      "type": "VEC3",
       "componentType": 5126,
       "count": 1048,
       "max": [
@@ -314,28 +104,20 @@
         -0.003510290291160345,
         -0.0975322276353836
       ],
-      "type": "VEC3"
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 4
     },
     {
-      "bufferView": 13,
-      "componentType": 5126,
-      "count": 1048,
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 14,
-      "componentType": 5126,
-      "count": 1048,
-      "type": "VEC2"
-    },
-    {
-      "bufferView": 15,
+      "type": "SCALAR",
       "componentType": 5123,
-      "count": 5406,
-      "type": "SCALAR"
+      "count": 5982,
+      "normalized": false,
+      "byteOffset": 88164,
+      "bufferView": 0
     },
     {
-      "bufferView": 16,
+      "type": "VEC3",
       "componentType": 5126,
       "count": 1152,
       "max": [
@@ -348,159 +130,601 @@
         -0.004412822425365448,
         -0.17346054315567017
       ],
-      "type": "VEC3"
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 5
     },
     {
-      "bufferView": 17,
-      "componentType": 5126,
-      "count": 1152,
-      "type": "VEC3"
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 3388,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 6
     },
     {
-      "bufferView": 18,
-      "componentType": 5126,
-      "count": 1152,
-      "type": "VEC2"
-    },
-    {
-      "bufferView": 19,
+      "type": "VEC2",
       "componentType": 5123,
-      "count": 5982,
-      "type": "SCALAR"
+      "count": 3388,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 7
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 1990,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 8
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 1990,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 9
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 2042,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 10
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 2042,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 11
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 1048,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 12
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 1048,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 13
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 1152,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 14
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 1152,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 15
     }
   ],
   "bufferViews": [
     {
-      "buffer": 0,
-      "byteLength": 40656,
+      "buffer": 1,
       "byteOffset": 0,
-      "target": 34962
+      "byteLength": 100128,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 18274,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 50064
+        }
+      }
     },
     {
-      "buffer": 0,
+      "buffer": 1,
+      "byteOffset": 100128,
       "byteLength": 40656,
-      "byteOffset": 40656,
-      "target": 34962
+      "target": 34962,
+      "byteStride": 12,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 18276,
+          "byteLength": 32643,
+          "mode": "ATTRIBUTES",
+          "byteStride": 12,
+          "count": 3388
+        }
+      }
     },
     {
-      "buffer": 0,
+      "buffer": 1,
+      "byteOffset": 140784,
+      "byteLength": 23880,
+      "target": 34962,
+      "byteStride": 12,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 50920,
+          "byteLength": 19333,
+          "mode": "ATTRIBUTES",
+          "byteStride": 12,
+          "count": 1990
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 164664,
+      "byteLength": 24504,
+      "target": 34962,
+      "byteStride": 12,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 70256,
+          "byteLength": 19718,
+          "mode": "ATTRIBUTES",
+          "byteStride": 12,
+          "count": 2042
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 189168,
+      "byteLength": 12576,
+      "target": 34962,
+      "byteStride": 12,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 89976,
+          "byteLength": 10295,
+          "mode": "ATTRIBUTES",
+          "byteStride": 12,
+          "count": 1048
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 201744,
+      "byteLength": 13824,
+      "target": 34962,
+      "byteStride": 12,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 100272,
+          "byteLength": 11108,
+          "mode": "ATTRIBUTES",
+          "byteStride": 12,
+          "count": 1152
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 215568,
       "byteLength": 27104,
-      "byteOffset": 81312,
-      "target": 34962
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 111380,
+          "byteLength": 20363,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 3388
+        }
+      }
     },
     {
-      "buffer": 0,
-      "byteLength": 35424,
-      "byteOffset": 108416,
-      "target": 34963
+      "buffer": 1,
+      "byteOffset": 242672,
+      "byteLength": 13552,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 131744,
+          "byteLength": 11311,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 3388
+        }
+      }
     },
     {
-      "buffer": 0,
-      "byteLength": 23880,
-      "byteOffset": 143840,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
-      "byteLength": 23880,
-      "byteOffset": 167720,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
+      "buffer": 1,
+      "byteOffset": 256224,
       "byteLength": 15920,
-      "byteOffset": 191600,
-      "target": 34962
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 143056,
+          "byteLength": 11946,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 1990
+        }
+      }
     },
     {
-      "buffer": 0,
-      "byteLength": 20676,
-      "byteOffset": 207520,
-      "target": 34963
+      "buffer": 1,
+      "byteOffset": 272144,
+      "byteLength": 7960,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 155004,
+          "byteLength": 6751,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 1990
+        }
+      }
     },
     {
-      "buffer": 0,
-      "byteLength": 24504,
-      "byteOffset": 228196,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
-      "byteLength": 24504,
-      "byteOffset": 252700,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
+      "buffer": 1,
+      "byteOffset": 280104,
       "byteLength": 16336,
-      "byteOffset": 277204,
-      "target": 34962
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 161756,
+          "byteLength": 12252,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 2042
+        }
+      }
     },
     {
-      "buffer": 0,
-      "byteLength": 21252,
-      "byteOffset": 293540,
-      "target": 34963
+      "buffer": 1,
+      "byteOffset": 296440,
+      "byteLength": 8168,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 174008,
+          "byteLength": 6917,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 2042
+        }
+      }
     },
     {
-      "buffer": 0,
-      "byteLength": 12576,
-      "byteOffset": 314792,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
-      "byteLength": 12576,
-      "byteOffset": 327368,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
+      "buffer": 1,
+      "byteOffset": 304608,
       "byteLength": 8384,
-      "byteOffset": 339944,
-      "target": 34962
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 180928,
+          "byteLength": 6398,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 1048
+        }
+      }
     },
     {
-      "buffer": 0,
-      "byteLength": 10812,
-      "byteOffset": 348328,
-      "target": 34963
+      "buffer": 1,
+      "byteOffset": 312992,
+      "byteLength": 4192,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 187328,
+          "byteLength": 3558,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 1048
+        }
+      }
     },
     {
-      "buffer": 0,
-      "byteLength": 13824,
-      "byteOffset": 359140,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
-      "byteLength": 13824,
-      "byteOffset": 372964,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
+      "buffer": 1,
+      "byteOffset": 317184,
       "byteLength": 9216,
-      "byteOffset": 386788,
-      "target": 34962
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 190888,
+          "byteLength": 6922,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 1152
+        }
+      }
     },
     {
-      "buffer": 0,
-      "byteLength": 11964,
-      "byteOffset": 396004,
-      "target": 34963
+      "buffer": 1,
+      "byteOffset": 326400,
+      "byteLength": 4608,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 197812,
+          "byteLength": 3917,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 1152
+        }
+      }
     }
   ],
   "samplers": [
     {
       "magFilter": 9729,
-      "minFilter": 9987
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 0
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 2
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "calathea_orbifolia_01_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/calathea_orbifolia_01_nor_gl_1k.webp"
+    },
+    {
+      "name": "calathea_orbifolia_01_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/calathea_orbifolia_01_diff_1k.webp"
+    },
+    {
+      "name": "calathea_orbifolia_01_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/calathea_orbifolia_01_arm_1k.webp"
     }
   ],
   "buffers": [
     {
-      "byteLength": 407968,
-      "uri": "calathea_orbifolia_01.bin"
+      "uri": "calathea_orbifolia_01.bin",
+      "byteLength": 201732
+    },
+    {
+      "byteLength": 331008,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
     }
+  ],
+  "materials": [
+    {
+      "name": "calathea_orbifolia_01",
+      "alphaMode": "MASK",
+      "alphaCutoff": 0.5,
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      },
+      "extensions": {
+        "KHR_materials_ior": {
+          "ior": 1.4500000476837158
+        },
+        "KHR_materials_specular": {
+          "specularColorFactor": [
+            1.1200000047683716,
+            1.1200000047683716,
+            1.1200000047683716
+          ]
+        }
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Plane.014",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 1,
+            "NORMAL": 10,
+            "TEXCOORD_0": 11
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    },
+    {
+      "name": "Plane.003",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 3,
+            "NORMAL": 12,
+            "TEXCOORD_0": 13
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 2
+        }
+      ]
+    },
+    {
+      "name": "Cylinder.012",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 5,
+            "NORMAL": 14,
+            "TEXCOORD_0": 15
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 4
+        }
+      ]
+    },
+    {
+      "name": "Plane.019",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 7,
+            "NORMAL": 16,
+            "TEXCOORD_0": 17
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 6
+        }
+      ]
+    },
+    {
+      "name": "Cylinder.015",
+      "primitives": [
+        {
+          "attributes": {
+            "POSITION": 9,
+            "NORMAL": 18,
+            "TEXCOORD_0": 19
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 8
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "calathea_orbifolia_01_a",
+      "translation": [
+        -1,
+        0,
+        0
+      ],
+      "mesh": 0
+    },
+    {
+      "name": "calathea_orbifolia_01_b",
+      "mesh": 1
+    },
+    {
+      "name": "calathea_orbifolia_01_c",
+      "translation": [
+        1,
+        0,
+        0
+      ],
+      "mesh": 2
+    },
+    {
+      "name": "calathea_orbifolia_01_d",
+      "translation": [
+        -0.5,
+        0,
+        0.800000011920929
+      ],
+      "mesh": 3
+    },
+    {
+      "name": "calathea_orbifolia_01_e",
+      "translation": [
+        0.5,
+        0,
+        0.800000011920929
+      ],
+      "mesh": 4
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_materials_ior",
+    "KHR_materials_specular"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp"
   ]
 }

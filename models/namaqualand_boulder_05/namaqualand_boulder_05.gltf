@@ -1,38 +1,201 @@
 {
   "asset": {
-    "generator": "Khronos glTF Blender I/O v4.2.60",
+    "generator": "glTF-Transform v4.5.1",
     "version": "2.0"
   },
-  "scene": 0,
-  "scenes": [
+  "accessors": [
     {
-      "name": "Scene",
-      "nodes": [
-        0
-      ]
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 268854,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5126,
+      "count": 46185,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 46185,
+      "max": [
+        32767,
+        12933,
+        17970
+      ],
+      "min": [
+        -32767,
+        -12933,
+        -17970
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 46185,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
     }
   ],
-  "nodes": [
+  "bufferViews": [
     {
-      "mesh": 0,
-      "name": "namaqualand_boulder_05"
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 537708,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 104925,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 268854
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 537708,
+      "byteLength": 369480,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 104928,
+          "byteLength": 233247,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 46185
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 907188,
+      "byteLength": 369480,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 338176,
+          "byteLength": 196219,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 46185
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 1276668,
+      "byteLength": 369480,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 534396,
+          "byteLength": 277302,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 46185
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 0
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 2
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "namaqualand_boulder_05_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/namaqualand_boulder_05_nor_gl_1k.webp"
+    },
+    {
+      "name": "namaqualand_boulder_05_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/namaqualand_boulder_05_diff_1k.webp"
+    },
+    {
+      "name": "namaqualand_boulder_05_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/namaqualand_boulder_05_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "namaqualand_boulder_05.bin",
+      "byteLength": 811700
+    },
+    {
+      "byteLength": 1646148,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
     }
   ],
   "materials": [
     {
-      "doubleSided": true,
       "name": "namaqualand_boulder_05",
-      "normalTexture": {
-        "index": 0
-      },
+      "doubleSided": true,
       "pbrMetallicRoughness": {
-        "baseColorTexture": {
-          "index": 1
-        },
         "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 0
+        },
         "metallicRoughnessTexture": {
           "index": 2
         }
+      },
+      "normalTexture": {
+        "index": 1
       }
     }
   ],
@@ -42,119 +205,50 @@
       "primitives": [
         {
           "attributes": {
-            "POSITION": 0,
-            "NORMAL": 1,
-            "TEXCOORD_0": 2
+            "TEXCOORD_0": 1,
+            "POSITION": 2,
+            "NORMAL": 3
           },
-          "indices": 3,
-          "material": 0
+          "mode": 4,
+          "material": 0,
+          "indices": 0
         }
       ]
     }
   ],
-  "textures": [
+  "nodes": [
     {
-      "sampler": 0,
-      "source": 0
-    },
-    {
-      "sampler": 0,
-      "source": 1
-    },
-    {
-      "sampler": 0,
-      "source": 2
-    }
-  ],
-  "images": [
-    {
-      "mimeType": "image/jpeg",
-      "name": "namaqualand_boulder_05_nor_gl",
-      "uri": "textures/namaqualand_boulder_05_nor_gl_1k.jpg"
-    },
-    {
-      "mimeType": "image/jpeg",
-      "name": "namaqualand_boulder_05_diff",
-      "uri": "textures/namaqualand_boulder_05_diff_1k.jpg"
-    },
-    {
-      "mimeType": "image/jpeg",
-      "name": "namaqualand_boulder_05_rough",
-      "uri": "textures/namaqualand_boulder_05_arm_1k.jpg"
-    }
-  ],
-  "accessors": [
-    {
-      "bufferView": 0,
-      "componentType": 5126,
-      "count": 46185,
-      "max": [
-        0.7289556264877319,
-        0.528499960899353,
-        0.35002079606056213
+      "name": "namaqualand_boulder_05",
+      "translation": [
+        0.04694026708602905,
+        0.2593391090631485,
+        -0.023968875408172607
       ],
-      "min": [
-        -0.6350750923156738,
-        -0.00982174277305603,
-        -0.39795854687690735
+      "scale": [
+        0.6820153594017029,
+        0.6820153594017029,
+        0.6820153594017029
       ],
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 1,
-      "componentType": 5126,
-      "count": 46185,
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 2,
-      "componentType": 5126,
-      "count": 46185,
-      "type": "VEC2"
-    },
-    {
-      "bufferView": 3,
-      "componentType": 5123,
-      "count": 268854,
-      "type": "SCALAR"
+      "mesh": 0
     }
   ],
-  "bufferViews": [
+  "scenes": [
     {
-      "buffer": 0,
-      "byteLength": 554220,
-      "byteOffset": 0,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
-      "byteLength": 554220,
-      "byteOffset": 554220,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
-      "byteLength": 369480,
-      "byteOffset": 1108440,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
-      "byteLength": 537708,
-      "byteOffset": 1477920,
-      "target": 34963
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
     }
   ],
-  "samplers": [
-    {
-      "magFilter": 9729,
-      "minFilter": 9987
-    }
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
   ],
-  "buffers": [
-    {
-      "byteLength": 2015628,
-      "uri": "namaqualand_boulder_05.bin"
-    }
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
   ]
 }

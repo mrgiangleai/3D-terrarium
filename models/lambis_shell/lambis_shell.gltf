@@ -1,37 +1,200 @@
 {
   "asset": {
-    "generator": "Khronos glTF Blender I/O v4.1.63",
+    "generator": "glTF-Transform v4.5.1",
     "version": "2.0"
   },
-  "scene": 0,
-  "scenes": [
+  "accessors": [
     {
-      "name": "blend_export",
-      "nodes": [
-        0
-      ]
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 37494,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 7361,
+      "max": [
+        32767,
+        10925,
+        17510
+      ],
+      "min": [
+        -32767,
+        -10925,
+        -17510
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 7361,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 7361,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
     }
   ],
-  "nodes": [
+  "bufferViews": [
     {
-      "mesh": 0,
-      "name": "lambis_shell"
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 74988,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 14304,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 37494
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 74988,
+      "byteLength": 58888,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 14304,
+          "byteLength": 33732,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 7361
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 133876,
+      "byteLength": 58888,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 48036,
+          "byteLength": 44186,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 7361
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 192764,
+      "byteLength": 29444,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 92224,
+          "byteLength": 22526,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 7361
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 0
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 2
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "lambis_shell_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/lambis_shell_nor_gl_1k.webp"
+    },
+    {
+      "name": "lambis_shell_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/lambis_shell_diff_1k.webp"
+    },
+    {
+      "name": "lambis_shell_metal-lambis_shell_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/lambis_shell_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "lambis_shell.bin",
+      "byteLength": 114752
+    },
+    {
+      "byteLength": 222208,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
     }
   ],
   "materials": [
     {
-      "doubleSided": true,
       "name": "lambis_shell",
-      "normalTexture": {
-        "index": 0
-      },
+      "doubleSided": true,
       "pbrMetallicRoughness": {
         "baseColorTexture": {
-          "index": 1
+          "index": 0
         },
         "metallicRoughnessTexture": {
           "index": 2
         }
+      },
+      "normalTexture": {
+        "index": 1
       }
     }
   ],
@@ -41,119 +204,50 @@
       "primitives": [
         {
           "attributes": {
-            "POSITION": 0,
-            "NORMAL": 1,
-            "TEXCOORD_0": 2
+            "POSITION": 1,
+            "NORMAL": 2,
+            "TEXCOORD_0": 3
           },
-          "indices": 3,
-          "material": 0
+          "mode": 4,
+          "material": 0,
+          "indices": 0
         }
       ]
     }
   ],
-  "textures": [
+  "nodes": [
     {
-      "sampler": 0,
-      "source": 0
-    },
-    {
-      "sampler": 0,
-      "source": 1
-    },
-    {
-      "sampler": 0,
-      "source": 2
-    }
-  ],
-  "images": [
-    {
-      "mimeType": "image/jpeg",
-      "name": "lambis_shell_nor_gl",
-      "uri": "textures/lambis_shell_nor_gl_1k.jpg"
-    },
-    {
-      "mimeType": "image/jpeg",
-      "name": "lambis_shell_diff",
-      "uri": "textures/lambis_shell_diff_1k.jpg"
-    },
-    {
-      "mimeType": "image/jpeg",
-      "name": "lambis_shell_metal-lambis_shell_rough",
-      "uri": "textures/lambis_shell_arm_1k.jpg"
-    }
-  ],
-  "accessors": [
-    {
-      "bufferView": 0,
-      "componentType": 5126,
-      "count": 7361,
-      "max": [
-        0.06778253614902496,
-        0.04649100825190544,
-        0.04096278175711632
+      "name": "lambis_shell",
+      "translation": [
+        -0.0019586049020290375,
+        0.023235171516716946,
+        0.0036912914365530014
       ],
-      "min": [
-        -0.07169974595308304,
-        -0.00002066521847154945,
-        -0.033580198884010315
+      "scale": [
+        0.069741141051054,
+        0.069741141051054,
+        0.069741141051054
       ],
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 1,
-      "componentType": 5126,
-      "count": 7361,
-      "type": "VEC3"
-    },
-    {
-      "bufferView": 2,
-      "componentType": 5126,
-      "count": 7361,
-      "type": "VEC2"
-    },
-    {
-      "bufferView": 3,
-      "componentType": 5123,
-      "count": 37494,
-      "type": "SCALAR"
+      "mesh": 0
     }
   ],
-  "bufferViews": [
+  "scenes": [
     {
-      "buffer": 0,
-      "byteLength": 88332,
-      "byteOffset": 0,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
-      "byteLength": 88332,
-      "byteOffset": 88332,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
-      "byteLength": 58888,
-      "byteOffset": 176664,
-      "target": 34962
-    },
-    {
-      "buffer": 0,
-      "byteLength": 74988,
-      "byteOffset": 235552,
-      "target": 34963
+      "name": "blend_export",
+      "nodes": [
+        0
+      ]
     }
   ],
-  "samplers": [
-    {
-      "magFilter": 9729,
-      "minFilter": 9987
-    }
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
   ],
-  "buffers": [
-    {
-      "byteLength": 310540,
-      "uri": "lambis_shell.bin"
-    }
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
   ]
 }
