@@ -1097,8 +1097,9 @@ const libCache={};
 const isHidden=id=>(CAT.hidden||[]).includes(id);
 function rebuildLib(){
   const hid=new Set(CAT.hidden||[]),next=[];
+  for(const b of BUILTIN)if(b.mat==='leaf'&&!hid.has(b.id))next.push(b);   // cây thẻ lá lên đầu tab Cây
   for(const e of CAT.items){const it=libCache[e.id]=Object.assign(libCache[e.id]||{foot:e.size*.45},e,{real:true,fixed:true});next.push(it);}
-  for(const b of BUILTIN)if(b.cat==='old'||!hid.has(b.id))next.push(b);
+  for(const b of BUILTIN)if(b.mat!=='leaf'&&(b.cat==='old'||!hid.has(b.id)))next.push(b);
   LIB=next;LIBI=Object.fromEntries(LIB.map(i=>[i.id,i]));
 }
 rebuildLib();
