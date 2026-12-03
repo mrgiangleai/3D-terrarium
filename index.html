@@ -901,6 +901,91 @@ function plantGeo(kind,seed){
   g.setAttribute('color',new THREE.Float32BufferAttribute(B.c,3));g.setAttribute('aSway',new THREE.Float32BufferAttribute(B.s,1));
   g.setAttribute('aPhase',new THREE.Float32BufferAttribute(B.ph,1));g.setIndex(B.i);g.translate(0,-.4,0);return g;
 }
+// ---------------- cây ghép từ thẻ lá (atlas 4x2, mỗi ô một chiếc lá) ----------------
+const LEAF_CELL=i=>{const c=i%4,r=Math.floor(i/4);return{u0:c/4,u1:(c+1)/4,v0:1-(r+1)/2,v1:1-r/2};};
+function cardPlantGeo(kind,seed){
+  const r=rng(seed),qf=S.quality==='low'?.5:1,B={p:[],n:[],uv:[],c:[],s:[],ph:[],i:[]};
+  const V=THREE.Vector3,UP=new V(0,1,0),ctr=new V(0,3,0);let Hb=20;
+  const sstep=(a,b,x)=>{const t=clamp((x-a)/(b-a),0,1);return t*t*(3-2*t);};
+  const soft=(p,fn)=>{if(fn.y<0)fn.negate();
+    const o=p.clone().sub(ctr).normalize().addScaledVector(UP,.5).normalize();return fn.lerp(o,.65).normalize();};
+  const vert=(p,fn,u,v,b,tint,swk,ph)=>{
+    const hf=clamp(p.y/Hb,0,1),sh=b*lerp(.4,1,Math.pow(hf,.6)),n=soft(p,fn);
+    B.p.push(p.x,p.y,p.z);B.n.push(n.x,n.y,n.z);B.uv.push(u,v);
+    B.c.push(sh*(1+tint),sh,sh*(1-tint));B.s.push(hf*Math.min(1.6,Hb/22)*swk);B.ph.push(ph);};
+  const quadIdx=(base,segs)=>{for(let k=0;k<segs;k++){const a=base+k*2;B.i.push(a,a+1,a+2,a+1,a+3,a+2);}};
+  // một chiếc lá: dải segs đoạn từ gốc bs theo hướng dir, bề ngang theo side
+  const leaf=(bs,dir,side,len,cell,segs,droop,bend,b,tint,ph,swk=1)=>{
+    const{u0,u1,v0,v1}=LEAF_CELL(cell),H=len/.88,W=H,e=.004,base=B.p.length/3;
+    const hd=new V(dir.x,0,dir.z).normalize(),pt=new V(),tg=new V(),fn=new V(),pl=new V(),pr=new V();
+    for(let k=0;k<=segs;k++){const t=k/segs;
+      pt.copy(bs).addScaledVector(dir,H*t).addScaledVector(hd,bend*H*t*t);pt.y-=droop*H*t*t;
+      tg.copy(dir).addScaledVector(hd,2*bend*t);tg.y-=2*droop*t;tg.normalize();
+      fn.crossVectors(tg,side).normalize();
+      pl.copy(pt).addScaledVector(side,-W/2);pr.copy(pt).addScaledVector(side,W/2);
+      const v=lerp(v0+e,v1-e,t);
+      vert(pl,fn.clone(),u0+e,v,b,tint,swk,ph);vert(pr,fn.clone(),u1-e,v,b,tint,swk,ph);}
+    quadIdx(base,segs);
+  };
+  // thân: hai dải mảnh bắt chéo nhau, màu xanh đặc của ô 2
+  const stemStrip=(P,ph,swk)=>{const w=.18,uu=.625,vv=.75,tg=new V(),fn=new V();
+    for(let q=0;q<2;q++){const ps=ph+q*Math.PI/2,side=new V(Math.cos(ps),0,Math.sin(ps)),base=B.p.length/3;
+      P.forEach((p,k)=>{tg.copy(k<P.length-1?P[k+1]:p).sub(k?P[k-1]:p).normalize();fn.crossVectors(tg,side).normalize();
+        for(const sg of[-1,1])vert(p.clone().addScaledVector(side,sg*w/2),fn.clone(),uu,vv,.5,0,swk,ph);});
+      quadIdx(base,P.length-1);}};
+  const stemPlant=o=>{
+    const n=Math.max(2,Math.round(lerp(o.n[0],o.n[1],r())*qf));Hb=o.H[1];ctr.set(0,Hb*.2,0);
+    for(let si=0;si<n;si++){
+      const a=r()*TAU,d=Math.sqrt(r())*(o.spread||2.5),x0=Math.cos(a)*d,z0=Math.sin(a)*d,H=lerp(o.H[0],o.H[1],r()),
+        la=r()*TAU,lean=.06+r()*.2,ph=r()*TAU,lx=Math.cos(la)*lean*H,lz=Math.sin(la)*lean*H;
+      const P=t=>new V(x0+lx*t*t,H*t,z0+lz*t*t),T=t=>new V(2*lx*t/H,1,2*lz*t/H).normalize();
+      const pts=[];for(let k=0;k<=6;k++)pts.push(P(k/6));stemStrip(pts,ph,1);
+      let t=.04+r()*.04,ang=r()*TAU;
+      while(t<1){
+        const T0=T(t),e1=new V().crossVectors(T0,UP);if(e1.lengthSq()<1e-4)e1.set(1,0,0);e1.normalize();
+        const e2=new V().crossVectors(T0,e1).normalize(),p0=P(t);
+        for(let j=0;j<o.per;j++){const phi=ang+j*TAU/o.per+(o.per>2?(r()-.5)*.3:0);
+          const rad=e1.clone().multiplyScalar(Math.cos(phi)).addScaledVector(e2,Math.sin(phi)),
+            th=lerp(o.tilt[0],o.tilt[1],r())*Math.PI/180,
+            dir=T0.clone().multiplyScalar(Math.cos(th)).addScaledVector(rad,Math.sin(th)).normalize(),
+            side=new V().crossVectors(T0,rad).normalize();
+          leaf(p0,dir,side,o.len(t)*(.9+.2*r()),o.cell(t),o.segs,o.droop,0,.85+.27*r(),(r()-.5)*.1,ph,1);}
+        ang+=o.per===2?Math.PI/2:Math.PI*.618;t+=o.sp(t)/H;}
+    }};
+  const U1=(a,b)=>lerp(a,b,r());
+  if(kind==='rotala')stemPlant({n:[10,16],H:[18,32],per:2,tilt:[40,65],segs:1,droop:.12,spread:3,
+    len:()=>U1(1.2,1.6),sp:t=>lerp(1.2,.6,t),cell:t=>r()<sstep(.35,.65,t)?0:7});
+  if(kind==='ludwigia')stemPlant({n:[7,10],H:[14,26],per:2,tilt:[40,65],segs:2,droop:.2,spread:3,
+    len:()=>U1(2.2,3),sp:()=>1.5,cell:t=>r()<sstep(.3,.6,t)?1:2});
+  if(kind==='hygro')stemPlant({n:[8,12],H:[16,30],per:2,tilt:[40,65],segs:2,droop:.22,spread:3,
+    len:()=>U1(2.5,3.5),sp:()=>1.8,cell:()=>2});
+  if(kind==='limno')stemPlant({n:[8,12],H:[20,36],per:Math.round(8+r()*2),tilt:[50,75],segs:1,droop:.1,spread:3,
+    len:()=>U1(1.5,2),sp:()=>1.5,cell:()=>6});
+  if(kind==='alter')stemPlant({n:[6,9],H:[12,22],per:2,tilt:[35,60],segs:2,droop:.2,spread:2.5,
+    len:()=>U1(3,4.5),sp:()=>1.9,cell:()=>4});
+  if(kind==='crypt'){
+    const n=Math.max(4,Math.round(U1(10,18)*qf));Hb=10;ctr.set(0,1,0);
+    for(let i=0;i<n;i++){const a=i*2.39996+r()*.3,th=U1(55,75)*Math.PI/180,ca=Math.cos(a),sa=Math.sin(a),
+      dir=new V(ca*Math.cos(th),Math.sin(th),sa*Math.cos(th)),side=new V(-sa,0,ca),
+      bs=new V(ca*.3,0,sa*.3);
+      leaf(bs,dir,side,U1(6,11),3,3,.45,.35,.85+.27*r(),(r()-.5)*.1,r()*TAU,1);}
+  }
+  if(kind==='carpet'){
+    const R=7,want=Math.round(U1(1200,2000)*qf);Hb=1.9;ctr.set(0,-4,0);let cnt=0,guard=0;
+    while(cnt<want&&guard++<want*6){
+      const a=r()*TAU,d=Math.sqrt(r())*R,f=d/R;if(r()>1-.8*sstep(.6,1,f))continue;
+      const x=Math.cos(a)*d,z=Math.sin(a)*d,dome=1-f*f,
+        y=clamp(.3+1.1*dome*(.5+.5*fbm3(x*.4,0,z*.4,3,seed))+.2*fbm3(x*1.2,3,z*1.2,2,seed+5)+r()*.15,.3,1.6),
+        az=r()*TAU,al=U1(0,50)*Math.PI/180,
+        dir=new V(Math.cos(az)*Math.cos(al),Math.sin(al),Math.sin(az)*Math.cos(al)),side=new V(-Math.sin(az),0,Math.cos(az));
+      leaf(new V(x,y,z),dir,side,U1(.6,.9),5,1,0,0,.85+.27*r(),(r()-.5)*.1,fbm3(x*.3,0,z*.3,2,3)*TAU,.2);cnt++;}
+  }
+  const g=new THREE.BufferGeometry();
+  g.setAttribute('position',new THREE.Float32BufferAttribute(B.p,3));g.setAttribute('normal',new THREE.Float32BufferAttribute(B.n,3));
+  g.setAttribute('uv',new THREE.Float32BufferAttribute(B.uv,2));g.setAttribute('color',new THREE.Float32BufferAttribute(B.c,3));
+  g.setAttribute('aSway',new THREE.Float32BufferAttribute(B.s,1));g.setAttribute('aPhase',new THREE.Float32BufferAttribute(B.ph,1));
+  g.setIndex(B.i);g.translate(0,-.4,0);return g;
+}
 function castleGeo(){
   const st='#a79a82',dk='#15110d',rf='#7a4a36',parts=[solid(new THREE.BoxGeometry(14,11,9).translate(0,5.5,0),st)];
   for(const x of [-8,8]){parts.push(solid(new THREE.CylinderGeometry(2.8,3,17,16).translate(x,8.5,0),st),
@@ -939,6 +1024,17 @@ function swayMat(){
 const MAT={plant:swayMat(),rock:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.93}),
   decor:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.8}),
   glaze:new THREE.MeshStandardMaterial({vertexColors:true,roughness:.45,side:THREE.DoubleSide})};
+// vật liệu lá: atlas thẻ lá + lay như swayMat; bóng đổ cắt theo alpha và lay theo
+let leafResolve;const leafReady=new Promise(res=>{leafResolve=res;});
+const LEAF_TEX=new THREE.TextureLoader().load('models/leaves/leaf_atlas.webp',leafResolve,undefined,leafResolve);
+LEAF_TEX.colorSpace=THREE.SRGBColorSpace;LEAF_TEX.anisotropy=renderer.capabilities.getMaxAnisotropy();
+const swayPatch=sh=>{sh.uniforms.uTime=U.uTime;
+  sh.vertexShader=sh.vertexShader.replace('#include <common>','#include <common>\nuniform float uTime;attribute float aSway;attribute float aPhase;')
+    .replace('#include <begin_vertex>','#include <begin_vertex>\nfloat sw=aSway*aSway;transformed.x+=sin(uTime*1.1+aPhase)*sw*1.6;transformed.z+=cos(uTime*.8+aPhase*1.3)*sw;');};
+MAT.leaf=new THREE.MeshStandardMaterial({map:LEAF_TEX,alphaTest:.5,alphaToCoverage:true,side:THREE.DoubleSide,vertexColors:true,roughness:.55});
+MAT.leaf.onBeforeCompile=swayPatch;MAT.leaf.customProgramCacheKey=()=>'leafSway';
+const LEAF_DEPTH=new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking,map:LEAF_TEX,alphaTest:.5});
+LEAF_DEPTH.onBeforeCompile=swayPatch;LEAF_DEPTH.customProgramCacheKey=()=>'leafSwayDepth';
 // ---------------- danh mục mô hình: đọc từ models/catalog.json, chỉnh trong "Quản lý mô hình" ----------------
 const DR=(id,cat,name,folder,node,size,o={})=>({id,cat,name,url:`${folder}/${folder}.gltf`,node,size,...o});
 const DEFAULT_CAT={v:1,hidden:[],
@@ -974,6 +1070,13 @@ const DEFAULT_CAT={v:1,hidden:[],
 ]};
 // mô hình dựng bằng code (có thể ẩn, không có file để xóa)
 const BUILTIN=[
+  {id:'c_rotala',cat:'plant',name:'Vảy ốc đỏ',foot:5,mat:'leaf',geo:s=>cardPlantGeo('rotala',s)},
+  {id:'c_ludwigia',cat:'plant',name:'Rau má đỏ',foot:5,mat:'leaf',geo:s=>cardPlantGeo('ludwigia',s)},
+  {id:'c_hygro',cat:'plant',name:'Thủy cúc lá xanh',foot:5,mat:'leaf',geo:s=>cardPlantGeo('hygro',s)},
+  {id:'c_limno',cat:'plant',name:'Rong lá kim',foot:5,mat:'leaf',geo:s=>cardPlantGeo('limno',s)},
+  {id:'c_crypt',cat:'plant',name:'Ráy nâu',foot:6,mat:'leaf',geo:s=>cardPlantGeo('crypt',s)},
+  {id:'c_alter',cat:'plant',name:'Ráy đỏ',foot:6,mat:'leaf',geo:s=>cardPlantGeo('alter',s)},
+  {id:'c_carpet',cat:'plant',name:'Thảm lá tròn',foot:7,mat:'leaf',geo:s=>cardPlantGeo('carpet',s)},
   {id:'val',cat:'plant',name:'Cỏ cao',foot:5,mat:'plant',geo:s=>plantGeo('val',s)},
   {id:'carpet',cat:'plant',name:'Cỏ thảm',foot:7,mat:'plant',geo:s=>plantGeo('carpet',s)},
   {id:'sword',cat:'plant',name:'Cỏ lá kiếm',foot:5,mat:'plant',geo:s=>plantGeo('sword',s)},
@@ -1066,7 +1169,7 @@ function makeRoot(id,seed){
     return root;}
   const key=it.fixed?id:id+':'+seed;
   let g=geoCache.get(key);if(!g){g=it.geo(seed);geoCache.set(key,g);}
-  const m=new THREE.Mesh(g,MAT[it.mat]);m.castShadow=m.receiveShadow=true;
+  const m=new THREE.Mesh(g,MAT[it.mat]);m.castShadow=m.receiveShadow=true;if(it.mat==='leaf')m.customDepthMaterial=LEAF_DEPTH;
   const root=new THREE.Group();root.add(m);return root;
 }
 
@@ -1867,6 +1970,7 @@ let tR,tS,tC;const thumbCache={};
 async function thumb(id){
   if(thumbCache[id])return thumbCache[id];
   const it=LIBI[id];if(it.real){try{await proto(it);}catch(e){return '';}}
+  if(it.mat==='leaf')await leafReady;
   if(!tR){tR=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});tR.setPixelRatio(2);tR.setSize(96,96);
     tR.outputColorSpace=THREE.SRGBColorSpace;tR.toneMapping=THREE.ACESFilmicToneMapping;
     tS=new THREE.Scene();tS.add(new THREE.HemisphereLight(0xdff5ee,0x332211,1.6));
